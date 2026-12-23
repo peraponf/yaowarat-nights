@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+<title>Yaowarat Nights · เยาวราช</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}
+  </script>
+</head>
+<body>
+  <canvas id="view" aria-label="Yaowarat at night"></canvas>
+  <main id="hud" hidden>
+    <section id="objective" class="panel">
+      <small id="chapter"></small><strong id="goal"></strong>
+      <span id="bearing"></span> <time id="timer"></time>
+    </section>
+    <div id="street"></div>
+    <canvas id="mini" width="480" height="480" aria-label="Local street map, north up"></canvas>
+    <nav><button data-open="map">M · Map</button><button data-open="journal">J · Journal</button><button data-open="pause">Esc · Menu</button></nav>
+  </main>
+  <div id="toast" class="panel" role="status" hidden></div>
+  <div id="veil">
+    <section id="title">
+      <small>กรุงเทพมหานคร &nbsp; / &nbsp; Bangkok</small>
+      <div lang="th">เยาวราช</div>
+      <h1>Yaowarat<br><i>Nights</i></h1>
+      <p id="progress" role="status">Lighting the streets…</p>
+      <button id="begin" hidden>Enter Chinatown</button>
+    </section>
+    <section id="sheet" class="panel" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+      <small id="kicker"></small>
+      <h2 id="heading"></h2>
+      <div id="content"></div>
+      <canvas id="atlas" hidden aria-label="Chinatown street map, north up"></canvas>
+      <button id="close">Continue</button>
+    </section>
+  </div>
+  <footer>© OpenStreetMap contributors · Microsoft building footprints (ODbL)</footer>
+  <noscript>Enable JavaScript to play Yaowarat Nights.</noscript>
+  <script type="module">
+    import('./src/main.js').catch(error=>{
+      console.error(error)
+      document.querySelector('#progress').textContent='Game files could not load. Start the local server and reload.'
+    })
+  </script>
+</body>
+</html>
